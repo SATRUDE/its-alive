@@ -1,9 +1,0 @@
-name: Debug
-on:
-  pull_request:
-    types: [opened, reopened, synchronize]
-jobs:
-  hi:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo hi
