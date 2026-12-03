@@ -545,7 +545,9 @@
     }
 
     css.note('Small screens');
-    at(NARROW, [['.wrap', 'padding-inline: calc(16px + 8px * var(--space))'], ['.items > .item:nth-child(n)', 'translate: none']]);
+    at(NARROW, s.layout === 'full-bleed'
+      ? [['.head', 'padding-inline: calc(16px + 8px * var(--space))'], ['.body', 'padding-inline: calc(16px + 8px * var(--space))']]
+      : [['.wrap', 'padding-inline: calc(16px + 8px * var(--space))'], ['.items > .item:nth-child(n)', 'translate: none']]);
 
     var cssText = css.text();
     var attrs = [

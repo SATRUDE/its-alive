@@ -139,7 +139,7 @@
 
     var size = byteLength(text);
     if (size > MAX_BYTES) {
-      add('The file is too big', 'It is ' + Math.round(size / 1024) + ' KB and the limit is 50 KB. A file from the editor is usually about 8 KB.');
+      add('Your section is too big', 'Its website part is ' + Math.round(size / 1024) + ' KB and the limit is 50 KB. The editor usually makes about 8 KB.');
       return out; // no point reading a huge file any further
     }
     if (!text.trim()) {
@@ -148,22 +148,22 @@
     }
 
     // Blunt text checks first. These catch the dangerous things whatever the structure.
-    if (/<\s*script/i.test(text)) add('The file contains a script', 'Scripts (`<script>`) are not allowed, because a script could change other people\'s work on the shared site. The editor never adds one, so save a fresh copy from the editor.');
-    if (/javascript\s*:/i.test(text)) add('The file contains a JavaScript link', '`javascript:` links are not allowed. Save a fresh copy from the editor.');
+    if (/<\s*script/i.test(text)) add('Your section contains a script', 'Scripts (`<script>`) are not allowed, because a script could change other people\'s work on the shared site. The editor never adds one, so save a fresh copy from the editor.');
+    if (/javascript\s*:/i.test(text)) add('Your section contains a JavaScript link', '`javascript:` links are not allowed. Save a fresh copy from the editor.');
     var dt = text.match(DANGEROUS_TAGS);
-    if (dt) add('The file contains a `<' + dt[1].toLowerCase().split(/\s/)[0] + '>` tag', 'Tags that load or embed other things (iframe, object, embed, link, meta, base, img, svg, form and friends) are not allowed. Save a fresh copy from the editor.');
-    if (/<[^>]*\son[a-z]+\s*=/i.test(text)) add('The file contains an event attribute', 'Attributes that start with `on` (like `onclick=`) run code, so they are not allowed. Save a fresh copy from the editor.');
+    if (dt) add('Your section contains a `<' + dt[1].toLowerCase().split(/\s/)[0] + '>` tag', 'Tags that load or embed other things (iframe, object, embed, link, meta, base, img, svg, form and friends) are not allowed. Save a fresh copy from the editor.');
+    if (/<[^>]*\son[a-z]+\s*=/i.test(text)) add('Your section contains an event attribute', 'Attributes that start with `on` (like `onclick=`) run code, so they are not allowed. Save a fresh copy from the editor.');
 
     var urlRe = /url\s*\(\s*['"]?\s*([^'")\s]*)/gi, m;
     while ((m = urlRe.exec(text))) {
       if (!/^https:\/\/fonts\.gstatic\.com\//i.test(m[1])) {
-        add('The file loads something from the internet', 'It uses `url(' + m[1].slice(0, 60) + ')`. Only Google Fonts are allowed. Save a fresh copy from the editor.');
+        add('Your section loads something from the internet', 'It uses `url(' + m[1].slice(0, 60) + ')`. Only Google Fonts are allowed. Save a fresh copy from the editor.');
       }
     }
     var impRe = /@import\s+(?:url\(\s*)?['"]?\s*([^'")\s;]*)/gi;
     while ((m = impRe.exec(text))) {
       if (!/^https:\/\/fonts\.googleapis\.com\//i.test(m[1])) {
-        add('The file imports something that is not a Google Font', 'It has `@import ' + m[1].slice(0, 60) + '`. Only `https://fonts.googleapis.com/` is allowed.');
+        add('Your section imports something that is not a Google Font', 'It has `@import ' + m[1].slice(0, 60) + '`. Only `https://fonts.googleapis.com/` is allowed.');
       }
     }
 
@@ -208,8 +208,8 @@
         continue;
       }
 
-      if (!ALLOWED_TAGS[name]) {
-        add('The file uses a `<' + name + '>` tag', 'Only simple text and layout tags are allowed (like section, div, p, h2, ul, button). Save a fresh copy from the editor.');
+      if (!ALLOWED_TAGS[name] && name !== 'script' && !DANGEROUS_TAGS.test('<' + name + '>')) {
+        add('Your section uses a `<' + name + '>` tag', 'Only simple text and layout tags are allowed (like section, div, p, h2, ul, button). Save a fresh copy from the editor.');
       }
 
       if (!closing) {
@@ -222,7 +222,7 @@
           attrs[an] = av;
           if (/^on/.test(an)) continue; // already reported above
           if (!(ALLOWED_ATTRS[an] || /^data-[a-z0-9-]+$/.test(an) || /^aria-[a-z]+$/.test(an))) {
-            add('The file uses a `' + an + '` attribute', 'That attribute is not allowed (line ' + lineOf(text, lt) + '). Save a fresh copy from the editor.');
+            add('Your section uses a `' + an + '` attribute', 'That attribute is not allowed (line ' + lineOf(text, lt) + '). Save a fresh copy from the editor.');
           }
           if (an === 'href' && av.trim().charAt(0) !== '#') {
             add('A link points somewhere else', 'Links must stay on the site, like `href="#"`. Line ' + lineOf(text, lt) + ' has `href="' + av.slice(0, 60) + '"`.');
