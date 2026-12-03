@@ -12,10 +12,6 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: robot-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   check:
     name: Check and merge
