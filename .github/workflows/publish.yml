@@ -1,0 +1,46 @@
+# Publishes the site to GitHub Pages.
+# Runs on every push to main, and when the robot asks for it after a merge
+# (a robot merge does not trigger push workflows, so it sends a dispatch).
+# Only the folder built by build-site.js is published: never uploads/.
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [publish]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Build the site and the parts list
+        run: node .github/scripts/build-site.js
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

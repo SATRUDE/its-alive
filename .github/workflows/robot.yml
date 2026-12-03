@@ -1,0 +1,40 @@
+# The robot: checks every pull request and merges the good ones.
+#
+# Safety: pull requests come from strangers' forks. This workflow uses
+# pull_request_target so it can comment and merge, which means it must NEVER
+# check out or run the pull request's code. It checks out main (our own code),
+# reads the uploaded file as plain text through the API, and never runs it.
+name: Robot check
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: robot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # merge, publish the part, start the deploy
+      pull-requests: write   # comment, label and retitle the pull request
+    steps:
+      - name: Get the robot's code from main (never the pull request's code)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            assets
+            .github/scripts
+
+      - name: Check the file, then merge and publish
+        run: node .github/scripts/robot.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
