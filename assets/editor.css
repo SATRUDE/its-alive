@@ -19,7 +19,7 @@
 .ia [hidden] { display: none !important; }
 html, body { margin: 0; }
 body.ia { background: var(--ia-page); color: var(--ia-fg); font: 14px/1.5 var(--ia-font); -webkit-font-smoothing: antialiased; }
-.ia button, .ia input, .ia select { font: inherit; color: inherit; }
+:where(.ia) :where(button, input, select) { font: inherit; color: inherit; }
 .ia code { font-family: var(--ia-mono); font-size: .9em; background: var(--ia-subtle); border-radius: 4px; padding: .1em .35em; }
 
 /* Top bar */

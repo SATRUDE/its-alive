@@ -152,7 +152,7 @@
         if (fresh.length) {
           shown[id] = entries.indexOf(fresh[fresh.length - 1]);
           var e = fresh[fresh.length - 1];
-          toast((e.name || '@' + e.author) + ' just brought the ' + info(id).name.toLowerCase() + ' to life');
+          toast((e.name || '@' + e.author) + ' just brought the ' + (info(id).name === info(id).name.toUpperCase() ? info(id).name : info(id).name.toLowerCase()) + ' to life');
         }
         if (first || fresh.length || (before && entries.length === 0)) render(id);
       });

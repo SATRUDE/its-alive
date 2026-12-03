@@ -86,6 +86,8 @@
     }).join('');
   }
 
+  function lower(n) { return n === n.toUpperCase() ? n : n.toLowerCase(); }
+
   function ui(info) {
     var sw = function (id, label) { return '<label class="ia-switch-row"><span>' + label + '</span><input class="ia-switch" type="checkbox" role="switch" id="' + id + '"></label>'; };
     var col = function (id, label) { return '<label class="ia-colour"><span class="ia-swatch"><input type="color" id="' + id + '"></span><span class="ia-colour-name">' + label + '</span><span class="ia-colour-hex" data-for="' + id + '"></span></label>'; };
@@ -107,7 +109,7 @@
           sw('shadow', 'Shadow') + sw('outline', 'Outline') + sw('grain', 'Grain') + sw('tilt', 'Tilt') + sw('wobble', 'Wobble') + sw('gradient', 'Gradient') + '</div></div>' +
         '<div class="ia-actions">' +
           '<button class="ia-btn ia-btn-outline ia-btn-block" type="button" id="randomise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/></svg>Randomise</button>' +
-          '<button class="ia-btn ia-btn-primary ia-btn-block" type="button" id="save">Save ' + info.section.name.toLowerCase() + '</button>' +
+          '<button class="ia-btn ia-btn-primary ia-btn-block" type="button" id="save">Save ' + lower(info.section.name) + '</button>' +
           '<p class="ia-hint" id="saveHint" style="text-align:center">Saves a new copy of this file to your Downloads.</p>' +
         '</div>' +
       '</aside>' +

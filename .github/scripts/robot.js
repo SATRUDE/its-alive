@@ -137,7 +137,7 @@ async function main() {
   for (let i = 0; i < 4 && !merged; i++) {
     const r = await gh('PUT', `/repos/${REPO}/pulls/${pr.number}/merge`, {
       merge_method: 'squash', sha: pr.head.sha,
-      commit_title: `Add the ${s.name.toLowerCase()} by ${who} (#${pr.number})`,
+      commit_title: `Add the ${(s.name === s.name.toUpperCase() ? s.name : s.name.toLowerCase())} by ${who} (#${pr.number})`,
       commit_message: `Uploaded by @${login}. Checked and merged by the robot.`
     });
     if (r.ok) merged = r.data;
@@ -164,7 +164,7 @@ async function main() {
     const tree = await gh('POST', `/repos/${REPO}/git/trees`, { base_tree: parent.tree.sha, tree: entries });
     if (!tree.ok) { console.log('Tree failed:', tree.text); await sleep(2000); continue; }
     const commit = await gh('POST', `/repos/${REPO}/git/commits`, {
-      message: `Publish the ${s.name.toLowerCase()} by ${who} (#${pr.number})\n\nThe robot copied the checked part to ${partPath} and removed the raw upload.`,
+      message: `Publish the ${(s.name === s.name.toUpperCase() ? s.name : s.name.toLowerCase())} by ${who} (#${pr.number})\n\nThe robot copied the checked part to ${partPath} and removed the raw upload.`,
       tree: tree.data.sha, parents: [ref.object.sha]
     });
     const upd = await gh('PATCH', `/repos/${REPO}/git/refs/heads/main`, { sha: commit.data.sha, force: false });
