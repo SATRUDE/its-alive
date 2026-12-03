@@ -1,0 +1,9 @@
+name: Debug
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+jobs:
+  hi:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
