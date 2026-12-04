@@ -1,0 +1,307 @@
+<!-- its-alive:meta {"section":"basket","author":"markusharrvik","name":"Markus","sha":"55c0a9a8d02f6ec2ddaccc23526cf9e0e0a22445","merged":"2026-12-04T14:24:36.727Z"} -->
+<!-- It's alive! Section: Basket (basket) | Built by: Markus | Saved: 2026-12-04 14:18 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;700&display=swap";
+
+/* Every rule starts with .c-basket[data-author="markusharrvik"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-basket[data-author="markusharrvik"] {
+  --bg: #00ff4c;
+  --text: #ff6600;
+  --accent: #ff00f7;
+  --on-accent: #111111;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Space Mono', monospace;
+  --body-font: 'Inter', sans-serif;
+  --radius: 0px;
+  --space: 2;
+  --size: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-basket[data-author="markusharrvik"] *,
+.c-basket[data-author="markusharrvik"] *::before,
+.c-basket[data-author="markusharrvik"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-basket[data-author="markusharrvik"] .title,
+.c-basket[data-author="markusharrvik"] h1,
+.c-basket[data-author="markusharrvik"] h2,
+.c-basket[data-author="markusharrvik"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-basket[data-author="markusharrvik"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-basket[data-author="markusharrvik"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-basket[data-author="markusharrvik"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-basket[data-author="markusharrvik"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-basket[data-author="markusharrvik"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-basket[data-author="markusharrvik"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-basket[data-author="markusharrvik"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-basket[data-author="markusharrvik"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-basket[data-author="markusharrvik"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: off-grid */
+.c-basket[data-author="markusharrvik"] .wrap {
+  max-width: 1240px;
+  padding-bottom: calc(96px * var(--space));
+}
+.c-basket[data-author="markusharrvik"] .head {
+  margin-left: 6cqi;
+  max-width: 34em;
+}
+.c-basket[data-author="markusharrvik"] .title {
+  font-size: clamp(2.4em, 7cqi, 4.8em);
+  margin-left: -.06em;
+}
+.c-basket[data-author="markusharrvik"] .body {
+  position: relative;
+  isolation: isolate;
+}
+.c-basket[data-author="markusharrvik"] .body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% -3% -6% 28%;
+  background: var(--accent);
+  opacity: .22;
+  border-radius: 42% 58% 61% 39% / 45% 40% 60% 55%;
+}
+.c-basket[data-author="markusharrvik"] .items {
+  align-items: start;
+  margin-bottom: 2.6em;
+}
+.c-basket[data-author="markusharrvik"] .item:nth-child(3n+1) {
+  translate: 0 1.6em;
+}
+.c-basket[data-author="markusharrvik"] .item:nth-child(3n+2) {
+  translate: 1.2em -1em;
+}
+.c-basket[data-author="markusharrvik"] .item:nth-child(3n) {
+  translate: -.6em 2.6em;
+}
+
+/* Basket */
+.c-basket[data-author="markusharrvik"] .items {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
+}
+.c-basket[data-author="markusharrvik"] .rows {
+  list-style: none;
+  padding: 0;
+}
+.c-basket[data-author="markusharrvik"] .rows li {
+  display: grid;
+  grid-template-columns: 1fr auto 5em;
+  gap: 1em;
+  padding: .8em 0;
+}
+.c-basket[data-author="markusharrvik"] .rows li + li {
+  border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+}
+.c-basket[data-author="markusharrvik"] .rows .name {
+  font-weight: 700;
+}
+.c-basket[data-author="markusharrvik"] .qty {
+  color: var(--muted);
+}
+.c-basket[data-author="markusharrvik"] .rows .price {
+  text-align: right;
+}
+.c-basket[data-author="markusharrvik"] .summary {
+  display: grid;
+  gap: .8em;
+  align-content: start;
+}
+.c-basket[data-author="markusharrvik"] .sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+.c-basket[data-author="markusharrvik"] .total {
+  font-family: var(--head-font);
+  font-size: 1.6em;
+}
+.c-basket[data-author="markusharrvik"] .summary .btn {
+  justify-content: center;
+}
+.c-basket[data-author="markusharrvik"] .small {
+  font-size: .85em;
+  color: var(--muted);
+}
+
+/* Gradient */
+.c-basket[data-author="markusharrvik"] {
+  background: linear-gradient(135deg, var(--bg) 15%, color-mix(in srgb, var(--accent) 50%, var(--bg)) 100%);
+}
+.c-basket[data-author="markusharrvik"] .btn:not(.ghost) {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--text)));
+}
+
+/* Shadow */
+.c-basket[data-author="markusharrvik"] .item,
+.c-basket[data-author="markusharrvik"] .btn {
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 14px 32px -10px color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+/* Outline */
+.c-basket[data-author="markusharrvik"] .item,
+.c-basket[data-author="markusharrvik"] .btn {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* Grain */
+.c-basket[data-author="markusharrvik"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .55;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 45%, transparent) .7px, transparent 1px), radial-gradient(color-mix(in srgb, var(--bg) 70%, transparent) .7px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* Tilt */
+.c-basket[data-author="markusharrvik"] .title {
+  rotate: -2deg;
+}
+.c-basket[data-author="markusharrvik"] .item:nth-child(odd) {
+  rotate: -2.5deg;
+}
+.c-basket[data-author="markusharrvik"] .item:nth-child(even) {
+  rotate: 2deg;
+}
+.c-basket[data-author="markusharrvik"] .btn {
+  rotate: 3deg;
+}
+
+/* Wobble (gentle, and off for people who prefer less motion) */
+@keyframes basket-markusharrvik-wobble {
+  0%, 100% { transform: rotate(-1.2deg) translateY(0); }
+  50% { transform: rotate(1.2deg) translateY(-3px); }
+}
+.c-basket[data-author="markusharrvik"] .item,
+.c-basket[data-author="markusharrvik"] .title,
+.c-basket[data-author="markusharrvik"] .brand {
+  animation: basket-markusharrvik-wobble 2.8s ease-in-out infinite;
+}
+.c-basket[data-author="markusharrvik"] .item:nth-child(even) {
+  animation-delay: -1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-basket[data-author="markusharrvik"] * {
+    animation: none !important;
+  }
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-basket[data-author="markusharrvik"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-basket[data-author="markusharrvik"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}
+</style>
+<section
+  class="c-basket"
+  data-author="markusharrvik"
+  data-name="Markus"
+  data-section="basket"
+  data-heading-font="Space Mono"
+  data-body-font="Inter"
+  data-background="#00ff4c"
+  data-text="#ff6600"
+  data-accent="#ff00f7"
+  data-layout="off-grid"
+  data-corners="0px"
+  data-spacing="200%"
+  data-text-size="100%"
+  data-effects="gradient shadow outline grain tilt wobble">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Basket</p>
+      <h2 class="title">Your basket</h2>
+      <p class="lede">Good choices. Mostly.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item lines">
+          <ul class="rows">
+            <li><span class="name">The Starter Kit</span><span class="qty">× 1</span><span class="price">€1,818</span></li>
+            <li><span class="name">Lightning on Demand</span><span class="qty">× 3</span><span class="price">€363</span></li>
+            <li><span class="name">Neck Bolts (set of two)</span><span class="qty">× 1</span><span class="price">€35</span></li>
+          </ul>
+        </div>
+        <div class="item summary">
+          <p class="sum"><span>Delivery by night</span><span>Free</span></p>
+          <p class="sum total"><span>Total</span><span>€2,216</span></p>
+          <button class="btn" type="button">Checkout, if you dare</button>
+          <p class="small">No refunds after the first heartbeat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
