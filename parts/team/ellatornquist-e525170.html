@@ -1,0 +1,199 @@
+<!-- its-alive:meta {"section":"team","author":"ellatornquist","name":"Ella","sha":"e5251705c69df26053de454a3e06ca287f3938c7","merged":"2026-12-04T14:25:21.371Z"} -->
+<!-- It's alive! Section: Team (team) | Built by: Ella | Saved: 2026-12-04 14:25 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Bricolage+Grotesque:wght@400;700&display=swap";
+
+/* Every rule starts with .c-team[data-author="ellatornquist"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-team[data-author="ellatornquist"] {
+  --bg: #ffffff;
+  --text: #1c1917;
+  --accent: #940000;
+  --on-accent: #ffffff;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'UnifrakturMaguntia', serif;
+  --body-font: 'Bricolage Grotesque', sans-serif;
+  --radius: 14px;
+  --space: 0.75;
+  --size: 0.95;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-team[data-author="ellatornquist"] *,
+.c-team[data-author="ellatornquist"] *::before,
+.c-team[data-author="ellatornquist"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-team[data-author="ellatornquist"] .title,
+.c-team[data-author="ellatornquist"] h1,
+.c-team[data-author="ellatornquist"] h2,
+.c-team[data-author="ellatornquist"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-team[data-author="ellatornquist"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-team[data-author="ellatornquist"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-team[data-author="ellatornquist"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-team[data-author="ellatornquist"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-team[data-author="ellatornquist"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-team[data-author="ellatornquist"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-team[data-author="ellatornquist"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-team[data-author="ellatornquist"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-team[data-author="ellatornquist"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: stacked */
+.c-team[data-author="ellatornquist"] .head {
+  justify-items: center;
+  text-align: center;
+  max-width: 46em;
+  margin-inline: auto;
+}
+
+/* People */
+.c-team[data-author="ellatornquist"] .avatar {
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--head-font);
+  font-size: 1.2em;
+  margin-bottom: .6em;
+}
+.c-team[data-author="ellatornquist"] .name {
+  font-family: var(--head-font);
+  font-size: 1.25em;
+}
+.c-team[data-author="ellatornquist"] .role {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: .9em;
+  margin-top: .2em;
+}
+.c-team[data-author="ellatornquist"] .line {
+  color: var(--muted);
+  margin-top: .5em;
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-team[data-author="ellatornquist"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-team[data-author="ellatornquist"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}
+</style>
+<section
+  class="c-team"
+  data-author="ellatornquist"
+  data-name="Ella"
+  data-section="team"
+  data-heading-font="UnifrakturMaguntia"
+  data-body-font="Bricolage Grotesque"
+  data-background="#ffffff"
+  data-text="#1c1917"
+  data-accent="#940000"
+  data-layout="stacked"
+  data-corners="14px"
+  data-spacing="75%"
+  data-text-size="95%"
+  data-effects="none">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">The team</p>
+      <h2 class="title">Meet the night shift</h2>
+      <p class="lede">Four people, one lab, no sleep.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <article class="item">
+          <span class="avatar" aria-hidden="true">VF</span>
+          <h3 class="name">Victor Frankenstein</h3>
+          <p class="role">Founder and chief stitcher</p>
+          <p class="line">Studied in Ingolstadt. Never looked back. Should have.</p>
+        </article>
+        <article class="item">
+          <span class="avatar" aria-hidden="true">EL</span>
+          <h3 class="name">Elizabeth Lavenza</h3>
+          <p class="role">Head of operations</p>
+          <p class="line">Keeps the lights on, and off, on cue.</p>
+        </article>
+        <article class="item">
+          <span class="avatar" aria-hidden="true">HC</span>
+          <h3 class="name">Henry Clerval</h3>
+          <p class="role">Customer happiness</p>
+          <p class="line">Answers every letter. Even the angry ones.</p>
+        </article>
+        <article class="item">
+          <span class="avatar" aria-hidden="true">I</span>
+          <h3 class="name">Igor</h3>
+          <p class="role">Assistant</p>
+          <p class="line">Yes, master. (His words, not ours.)</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
