@@ -16,7 +16,9 @@
 
   // The editor file is assembled from the same files this page uses.
   var SOURCES = ['../assets/deck.js', '../assets/validate.js', '../assets/maker.js', '../assets/editor.js'];
-  var bundle = Promise.all([fetch('../assets/editor.css')].concat(SOURCES.map(function (u) { return fetch(u); })))
+  // Always ask the server for the latest copy: a cached older editor would carry old instructions.
+  var fresh = function (u) { return fetch(u + '?t=' + Date.now(), { cache: 'no-store' }); };
+  var bundle = Promise.all([fresh('../assets/editor.css')].concat(SOURCES.map(fresh)))
     .then(function (rs) { return Promise.all(rs.map(function (r) { if (!r.ok) throw new Error(r.url); return r.text(); })); })
     .then(function (t) { return { css: t[0], js: t.slice(1).join('\n') }; });
 
@@ -57,6 +59,93 @@
     });
   }
 
+  // ---------- The referee ----------
+  // One shared referee hands out parts, so two people never get the same one
+  // until every part is taken. If it cannot be reached, we fall back to choose().
+  var ROOM = D.repo.split('/')[1];
+  function device() {
+    var d = store.get('ia-device');
+    if (!d) {
+      d = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'd-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+      store.set('ia-device', d);
+    }
+    return d;
+  }
+  var DEVICE = device();
+  function call(path, body, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, ms || 5000);
+    return fetch(D.claims + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl && ctl.signal, keepalive: path === '/release' } : { signal: ctl && ctl.signal })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || r.status); e.status = r.status; throw e; } return j; }); })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+  function claim(name) {
+    var tries = 0;
+    function attempt() {
+      tries++;
+      return call('/claim', { room: ROOM, device: DEVICE, name: name }).then(function (j) {
+        if (IDS.indexOf(j.section) === -1) throw new Error('Unknown part');
+        return j.section;
+      }).catch(function (err) {
+        if (tries >= 3 || err.status === 400) throw err;
+        return new Promise(function (ok) { setTimeout(ok, 700 * tries); }).then(attempt);
+      });
+    }
+    return attempt();
+  }
+  function status() {
+    return call('/status?room=' + ROOM, null, 4000).then(function (j) { return { live: true, claims: true, counts: j.counts }; })
+      .catch(function () { return coverage(); });
+  }
+
+  // Add the person to the repository on GitHub, so its upload page works for them.
+  var INVITES = 'https://github.com/' + D.repo + '/invitations';
+  function invite(login) {
+    var box = function (text, cls) { $('inviteText').innerHTML = text; $('inviteText').className = cls || ''; };
+    $('inviteLink').hidden = true; $('inviteFix').hidden = true;
+    box('Adding you to the project…');
+    return call('/invite', { room: ROOM, device: DEVICE, login: login }, 10000).then(function (j) {
+      if (j.status === 'invited') {
+        box('GitHub has an invite waiting for <b>@' + esc(j.login) + '</b>. Open it and click <b>Accept invitation</b>.');
+        $('inviteLink').href = INVITES; $('inviteLink').hidden = false;
+      } else if (j.status === 'member') {
+        box('Done: <b>@' + esc(j.login) + '</b> can upload to the project.', 'ok');
+        $('inviteStep').classList.add('done');
+      } else {
+        box('GitHub has no user called <b>' + esc(login) + '</b>. Check the spelling (it is the name in your GitHub profile link, not your email).', 'warn');
+        $('login2').value = login; $('inviteFix').hidden = false;
+      }
+    }).catch(function (err) {
+      box('Could not add you just now (' + esc(err.message) + '). Try again, or put your hand up.', 'warn');
+      $('login2').value = login; $('inviteFix').hidden = false;
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function cleanLogin(v) { return String(v || '').trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '').slice(0, 39); }
+
+  // Step 5: watch the site's list of parts until this person's part is on it.
+  function sectionUrl(id) {
+    var s = D.sections.filter(function (x) { return x.id === id; })[0];
+    return D.site + (s.page === 'shared' ? '' : D.pages.filter(function (p) { return p.id === s.page; })[0].path) + '#ia-slot-' + id;
+  }
+  var liveFound = false;
+  function checkLive() {
+    var a = store.get('ia-assignment');
+    if (!a || !a.login || !current || liveFound) return;
+    fetch('../parts/manifest.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+      var mine = ((m && m.sections && m.sections[current.id]) || []).filter(function (p) { return String(p.author).toLowerCase() === a.login.toLowerCase(); });
+      if (!mine.length) return;
+      var last = mine.sort(function (x, y) { return String(y.merged).localeCompare(String(x.merged)); })[0];
+      var when = new Date(last.merged);
+      liveFound = true;
+      $('liveText').innerHTML = '<b>It\'s alive!</b> Added at ' + when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '. Here is the link to your part:';
+      $('liveText').className = 'ok';
+      $('liveLink').href = sectionUrl(current.id);
+      $('liveActions').hidden = false;
+      $('liveStep').classList.add('done');
+    }).catch(function () {});
+  }
+
   function choose(name, cov, avoid) {
     var pool = IDS.filter(function (id) { return avoid.indexOf(id) === -1; });
     if (!pool.length) pool = IDS.slice();
@@ -68,13 +157,14 @@
   }
 
   // ---------- Page ----------
+  var TICK = '<svg class="ia-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Taken"><path d="M20 6 9 17l-5-5"/></svg>';
   function renderStatus(cov, mine) {
     $('status').innerHTML = D.sections.map(function (s) {
       var n = cov && cov.live ? cov.counts[s.id] : null;
       var cls = (n === 0 ? 'empty' : '') + (s.id === mine ? ' mine' : '');
-      return '<li class="' + cls + '"><span>' + s.name + '</span><span>' + (n === null ? '?' : n === 0 ? 'empty' : n) + '</span></li>';
+      return '<li class="' + cls + '"><span>' + s.name + '</span><span>' + (n === null ? '?' : n === 0 ? (cov.claims ? 'free' : 'empty') : TICK) + '</span></li>';
     }).join('');
-    $('statusNote').textContent = cov && cov.live ? 'Built or in review, updated every 30 seconds' : 'Could not reach GitHub, picking by name';
+    $('statusNote').textContent = cov && cov.claims ? 'People on each part, live' : cov && cov.live ? 'Built or in review' : 'Could not reach GitHub';
   }
 
   function pageName(s) {
@@ -98,9 +188,14 @@
     $('partPage').textContent = pageName(s);
     $('partAbout').textContent = s.about + ' Built by you, ' + name + '.';
     $('uploadLink').href = D.uploadUrl;
+    liveFound = false;
+    $('liveText').textContent = 'Waiting for your upload. This updates by itself.'; $('liveText').className = '';
+    $('liveActions').hidden = true;
+    setTimeout(checkLive, 300);
     $('result').hidden = false;
     $('joinForm').hidden = true;
-    coverage().then(function (c) { renderStatus(c, id); });
+    $('intro').hidden = true; $('introLead').hidden = true;
+    status().then(function (c) { renderStatus(c, id); });
     if (download) return save();
     $('fileName').textContent = 'your file';
   }
@@ -117,48 +212,70 @@
   $('joinForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('name').value.trim().slice(0, 40);
-    if (!name) return;
+    var login = cleanLogin($('login').value);
+    if (!name || !login) return;
     $('go').disabled = true;
     $('go').textContent = 'Finding you a part…';
-    var saved = store.get('ia-assignment');
-    var ready = saved && saved.name.toLowerCase() === name.toLowerCase() && IDS.indexOf(saved.id) !== -1
-      ? Promise.resolve(saved.id)
-      : coverage().then(function (c) { return choose(name, c, []); }).catch(function () { return choose(name, null, []); });
-    ready.then(function (id) {
-      store.set('ia-assignment', { name: name, id: id, avoid: (saved && saved.name.toLowerCase() === name.toLowerCase() && saved.avoid) || [] });
+    $('joinNote').hidden = true;
+    var started = Date.now();
+    claim(name).catch(function (err) {
+      // The referee could not be reached: pick from what GitHub shows, so nobody is stuck.
+      console.warn('Referee unavailable, picking locally:', err);
+      return coverage().then(function (c) { return choose(name, c, []); }).catch(function () { return choose(name, null, []); });
+    }).then(function (id) {
+      // A short pause so the moment registers, even when the referee is instant.
+      return new Promise(function (ok) { setTimeout(function () { ok(id); }, Math.max(0, 900 - (Date.now() - started))); });
+    }).then(function (id) {
+      store.set('ia-assignment', { name: name, id: id, login: login });
       give(id, name, true);
+      invite(login);
       $('go').disabled = false;
       $('go').textContent = 'Give me a part';
     });
   });
 
   $('again').addEventListener('click', save);
-
-  $('different').addEventListener('click', function () {
-    var saved = store.get('ia-assignment') || { name: current.name, avoid: [] };
-    var avoid = (saved.avoid || []).concat(current.id);
-    if (avoid.length >= IDS.length) avoid = [current.id];
-    coverage().then(function (c) { return choose(current.name + avoid.length, c, avoid); }).then(function (id) {
-      store.set('ia-assignment', { name: current.name, id: id, avoid: avoid });
-      give(id, current.name, true);
-    });
+  $('liveCopy').addEventListener('click', function () {
+    var url = $('liveLink').href;
+    var done = function () { $('liveCopy').textContent = 'Copied'; setTimeout(function () { $('liveCopy').textContent = 'Copy link'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); }); else window.prompt('Copy this link', url);
+  });
+  $('inviteRetry').addEventListener('click', function () {
+    var login = cleanLogin($('login2').value);
+    if (!login) return;
+    var a = store.get('ia-assignment') || {};
+    a.login = login; store.set('ia-assignment', a);
+    $('login').value = login;
+    invite(login);
   });
 
-  $('notMe').addEventListener('click', function () {
+  $('back').addEventListener('click', function () {
+    // Going back gives the part up, so it goes back in the pool.
+    call('/release', { room: ROOM, device: DEVICE }).catch(function () {});
     store.set('ia-assignment', null);
     $('result').hidden = true;
     $('joinForm').hidden = false;
+    $('intro').hidden = false; $('introLead').hidden = false;
     $('name').value = '';
+    window.scrollTo(0, 0);
     $('name').focus();
-    coverage().then(function (c) { renderStatus(c, null); });
+    status().then(function (c) { renderStatus(c, null); });
   });
 
   // Coming back: show the same part again, without downloading.
   var back = store.get('ia-assignment');
   if (back && back.name && IDS.indexOf(back.id) !== -1) {
     $('name').value = back.name;
+    if (back.login) $('login').value = back.login;
     give(back.id, back.name, false);
+    if (back.login) invite(back.login); else { $('inviteText').textContent = 'Type your GitHub username so we can add you.'; $('inviteFix').hidden = false; }
+    // Check with the referee: the room may have been cleared since (before a session, say).
+    claim(back.name).then(function (id) {
+      if (id !== back.id) { store.set('ia-assignment', { name: back.name, id: id }); give(id, back.name, false); }
+    }).catch(function () {});
   } else {
-    coverage().then(function (c) { renderStatus(c, null); });
+    status().then(function (c) { renderStatus(c, null); });
   }
+  setInterval(function () { if (!document.hidden && !$('result').hidden) checkLive(); }, 10000);
+  setInterval(function () { if (!document.hidden) status().then(function (c) { renderStatus(c, current && !$('result').hidden ? current.id : null); }); }, 10000);
 })();

@@ -14,7 +14,7 @@ Along the way you will do the five things every team on GitHub does every day: m
 1. **Get your part.** Open https://satrude.github.io/its-alive/builder/, type your name and press **Give me a part**. It tells you what you're building and downloads your file.
 2. **Open the file.** Double-click it in your Downloads. It opens in your browser with controls on the left and your part on the right.
 3. **Make it yours, then Save.** Change the fonts, colours, layout and effects. The words stay the same. Press **Save**. A new copy of the file lands in your Downloads.
-4. **Upload it.** Open the upload page: https://github.com/SATRUDE/its-alive/upload/main/uploads and drag your saved file onto it. Any file name is fine.
+4. **Upload it.** Accept the GitHub invite you get when you join, then open https://github.com/SATRUDE/its-alive/upload/main/uploads, drag your saved file onto it and click **Commit changes**.
 5. **Propose changes.** Click **Commit changes** (or **Propose changes**). If GitHub asks, choose **Create a new branch for this commit and start a pull request**. On the next page, click **Create pull request**.
 
 That's it. In about 30 seconds the robot comments on your pull request. If everything is fine it merges it, and your part is on the live site about a minute later. Hover over it to see your name.

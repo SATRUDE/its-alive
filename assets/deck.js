@@ -6,7 +6,10 @@
 (function () {
   var DECK = {
     repo: 'SATRUDE/its-alive',
+    // The referee that hands out parts, one at a time (claims/worker.js).
+    claims: 'https://its-alive-claims.markdiffey.workers.dev',
     site: 'https://satrude.github.io/its-alive/',
+    // Everyone is added as a collaborator when they join (claims/worker.js /invite), so the upload page works for them.
     uploadUrl: 'https://github.com/SATRUDE/its-alive/upload/main/uploads',
 
     brand: {

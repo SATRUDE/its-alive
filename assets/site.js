@@ -11,6 +11,11 @@
   var page = document.body.getAttribute('data-page');
   var ids = ['nav'].concat(D.sections.filter(function (s) { return s.page === page; }).map(function (s) { return s.id; }), ['footer']);
   var main = document.getElementById('ia-monster');
+  // Only the host sees Reanimate. It only reshuffles this browser's screen, so a link is enough.
+  var q = new URLSearchParams(location.search).get('host');
+  try { if (q === 'off') localStorage.removeItem('ia-host'); else if (q !== null) localStorage.setItem('ia-host', '1'); } catch (err) {}
+  var host = q !== null && q !== 'off';
+  try { host = host || (q !== 'off' && localStorage.getItem('ia-host') === '1'); } catch (err) {}
   var manifest = { sections: {} }, shown = {}, files = {}, seen = null;
 
   function info(id) { return D.sections.filter(function (s) { return s.id === id; })[0]; }
@@ -33,23 +38,32 @@
     return t.content;
   }
 
+  // Empty sections: the real section, with its real copy and layout, as a plain grey wireframe.
+  var SPLIT = { nav: 1, hero: 1, footer: 1, 'map-and-hours': 1, 'contact-form': 1, basket: 1, 'lightning-calculator': 1 };
+  var wires = {};
   function placeholder(id) {
-    var s = info(id);
-    var links = (id === 'nav' || id === 'footer')
-      ? '<nav class="ia-slab-pages" aria-label="Pages">' + D.pages.map(function (p) { return '<a href="' + pageUrl(p.id) + '"' + (p.id === page ? ' aria-current="page"' : '') + '>' + esc(p.name) + '</a>'; }).join('') + '</nav>'
-      : '';
-    return '<div class="ia-slab ia-slab-' + id + '" style="--h:' + s.height + 'px">' +
-      (id === 'nav' ? '<p class="ia-slab-brand">' + esc(D.brand.name) + '</p>' : '') +
-      '<span class="ia-tag">' + esc(s.name) + '</span>' +
-      '<p class="ia-slab-title">This part is still on the slab.</p>' +
-      '<p class="ia-slab-text">' + esc(s.about) + ' <a href="' + BASE + 'builder/">Build it</a></p>' + links + '</div>';
+    if (!wires[id]) {
+      var m = window.Maker.make({
+        section: id, author: 'wireframe', name: '',
+        bg: '#ffffff', text: '#52525b', accent: '#e4e4e7',
+        headFont: 'Inter', bodyFont: 'Inter',
+        layout: SPLIT[id] ? 'split' : 'stacked', corners: 6, spacing: 100, size: 100
+      });
+      wires[id] = '<div class="ia-wire"><style>' + m.css + '</style>' + m.html + '</div>';
+    }
+    var t = document.createElement('div');
+    t.appendChild(clean(wires[id]));
+    return t.innerHTML;
   }
 
+  function wireBadge(id) {
+    return '<span class="ia-sec">' + esc(info(id).name) + '</span><span class="ia-count">Not built yet</span>';
+  }
   function badge(id, entries, i) {
     var e = entries[i];
     var who = (e.name ? esc(e.name) + ', ' : '') + '@' + esc(e.author);
     var href = e.pr ? REPO + '/pull/' + e.pr : REPO + '/commit/' + e.sha;
-    return '<span>Built by <a href="' + href + '" target="_blank" rel="noopener">' + who + '</a></span>' +
+    return '<span class="ia-sec">' + esc(info(id).name) + '</span><span>Built by <a href="' + href + '" target="_blank" rel="noopener">' + who + '</a></span>' +
       (entries.length > 1 ? '<span class="ia-count">' + (i + 1) + ' of ' + entries.length + '</span><button type="button" class="ia-next" data-next="' + id + '">Next version</button>' : '');
   }
 
@@ -61,7 +75,8 @@
     if (!entries.length) {
       slot.classList.add('is-empty');
       part.innerHTML = placeholder(id);
-      b.hidden = true;
+      b.innerHTML = wireBadge(id);
+      b.hidden = false;
       return Promise.resolve();
     }
     if (shown[id] === undefined || shown[id] >= entries.length) shown[id] = entries.length - 1;
@@ -75,7 +90,10 @@
       b.hidden = false;
     }).catch(function () {
       delete files[url];
+      slot.classList.add('is-empty');
       part.innerHTML = placeholder(id);
+      b.innerHTML = wireBadge(id);
+      b.hidden = false;
     });
   }
 
@@ -109,7 +127,7 @@
 
   document.body.insertAdjacentHTML('beforeend',
     '<div class="ia-bar" role="toolbar" aria-label="Site tools">' +
-      '<button type="button" class="ia-bar-btn" id="ia-reanimate"><span aria-hidden="true">⚡</span> Reanimate</button>' +
+      (host ? '<button type="button" class="ia-bar-btn" id="ia-reanimate"><span aria-hidden="true">⚡</span> Reanimate</button>' : '') +
       '<span class="ia-bar-text" id="ia-alive"></span>' +
       '<a class="ia-bar-link" href="' + BASE + 'builder/">Build a part</a>' +
     '</div>');
@@ -122,7 +140,7 @@
     render(id);
   });
 
-  document.getElementById('ia-reanimate').addEventListener('click', function () {
+  if (host) document.getElementById('ia-reanimate').addEventListener('click', function () {
     ids.forEach(function (id) {
       var n = (manifest.sections[id] || []).length;
       if (n > 1) {
