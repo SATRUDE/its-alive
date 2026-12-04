@@ -1,0 +1,296 @@
+<!-- its-alive:meta {"section":"map-and-hours","author":"markdiffey-umain","name":"Mark","sha":"1f7a22231be7b696f0a9d78e9b1d2cdf69280d65","merged":"2026-12-04T14:18:14.637Z"} -->
+<!-- It's alive! Section: Map and hours (map-and-hours) | Built by: Mark | Saved: 2026-12-04 14:17 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display&display=swap";
+
+/* Every rule starts with .c-map-and-hours[data-author="markdiffey-umain"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-map-and-hours[data-author="markdiffey-umain"] {
+  --bg: #f7f4e8;
+  --text: #1e1f19;
+  --accent: #db5757;
+  --on-accent: #111111;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Space Mono', monospace;
+  --body-font: 'DM Serif Display', serif;
+  --radius: 30px;
+  --space: 0.9;
+  --size: 1.4;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] *,
+.c-map-and-hours[data-author="markdiffey-umain"] *::before,
+.c-map-and-hours[data-author="markdiffey-umain"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .title,
+.c-map-and-hours[data-author="markdiffey-umain"] h1,
+.c-map-and-hours[data-author="markdiffey-umain"] h2,
+.c-map-and-hours[data-author="markdiffey-umain"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: full-bleed */
+.c-map-and-hours[data-author="markdiffey-umain"] .wrap {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .head {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: calc(56px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .head .kicker,
+.c-map-and-hours[data-author="markdiffey-umain"] .head .lede,
+.c-map-and-hours[data-author="markdiffey-umain"] .head .small,
+.c-map-and-hours[data-author="markdiffey-umain"] .head a {
+  color: inherit;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .head .btn {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .head .btn.ghost {
+  background: transparent;
+  color: inherit;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .title {
+  font-size: clamp(2.6em, 8cqi, 6em);
+  line-height: .92;
+  text-transform: uppercase;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .body {
+  padding: calc(40px * var(--space)) calc(24px + 16px * var(--space));
+}
+
+/* Map and opening hours */
+.c-map-and-hours[data-author="markdiffey-umain"] .map {
+  position: relative;
+  min-height: 18em;
+  overflow: hidden;
+  padding: 0;
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--text) 10%, transparent) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 10%, transparent) 0 1px, transparent 1px 32px);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .road {
+  position: absolute;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .one {
+  left: -10%;
+  right: -10%;
+  top: 58%;
+  height: 14px;
+  rotate: -12deg;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .two {
+  top: -10%;
+  bottom: -10%;
+  left: 38%;
+  width: 12px;
+  rotate: 18deg;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .pin {
+  position: absolute;
+  left: 44%;
+  top: 30%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: .85em;
+  padding: .45em .8em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .pin::after {
+  content: "";
+  position: absolute;
+  left: 1em;
+  top: 100%;
+  border: 8px solid transparent;
+  border-top-color: var(--accent);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .hours {
+  display: grid;
+  gap: 1.2em;
+  align-content: start;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] address {
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: .7em 0;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .row + .row {
+  border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+}
+.c-map-and-hours[data-author="markdiffey-umain"] dd {
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Shadow */
+.c-map-and-hours[data-author="markdiffey-umain"] .item,
+.c-map-and-hours[data-author="markdiffey-umain"] .btn {
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 14px 32px -10px color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+/* Tilt */
+.c-map-and-hours[data-author="markdiffey-umain"] .title {
+  rotate: -2deg;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .item:nth-child(odd) {
+  rotate: -2.5deg;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .item:nth-child(even) {
+  rotate: 2deg;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .btn {
+  rotate: 3deg;
+}
+
+/* Wobble (gentle, and off for people who prefer less motion) */
+@keyframes map-and-hours-markdiffey-umain-wobble {
+  0%, 100% { transform: rotate(-1.2deg) translateY(0); }
+  50% { transform: rotate(1.2deg) translateY(-3px); }
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .item,
+.c-map-and-hours[data-author="markdiffey-umain"] .title,
+.c-map-and-hours[data-author="markdiffey-umain"] .brand {
+  animation: map-and-hours-markdiffey-umain-wobble 2.8s ease-in-out infinite;
+}
+.c-map-and-hours[data-author="markdiffey-umain"] .item:nth-child(even) {
+  animation-delay: -1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-map-and-hours[data-author="markdiffey-umain"] * {
+    animation: none !important;
+  }
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-map-and-hours[data-author="markdiffey-umain"] .head {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-map-and-hours[data-author="markdiffey-umain"] .body {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+}
+</style>
+<section
+  class="c-map-and-hours"
+  data-author="markdiffey-umain"
+  data-name="Mark"
+  data-section="map-and-hours"
+  data-heading-font="Space Mono"
+  data-body-font="DM Serif Display"
+  data-background="#f7f4e8"
+  data-text="#1e1f19"
+  data-accent="#db5757"
+  data-layout="full-bleed"
+  data-corners="30px"
+  data-spacing="90%"
+  data-text-size="140%"
+  data-effects="shadow tilt wobble">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Visit the lab</p>
+      <h2 class="title">Find us at the top of the hill</h2>
+      <p class="lede">Follow the lightning. If it is not storming, follow the screaming.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item map" role="img" aria-label="Map of the lab">
+          <span class="road one"></span>
+          <span class="road two"></span>
+          <span class="pin">You are here (probably)</span>
+        </div>
+        <div class="item hours">
+          <address>Frankenstein &amp; Co.<br>Schlossberg 1<br>85049 Ingolstadt</address>
+          <dl>
+            <div class="row"><dt>Monday to Friday</dt><dd>09:00 to 17:00</dd></div>
+            <div class="row"><dt>Saturday</dt><dd>By moonlight</dd></div>
+            <div class="row"><dt>Sunday</dt><dd>Closed, unless stormy</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
