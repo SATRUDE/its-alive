@@ -1,0 +1,268 @@
+<!-- its-alive:meta {"section":"product-cards","author":"pow-source","name":"pow","sha":"ca299a85f310bf82158adce6c7b01762df1647ae","merged":"2026-12-04T14:25:59.655Z"} -->
+<!-- It's alive! Section: Product cards (product-cards) | Built by: pow | Saved: 2026-12-04 14:25 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Special+Elite&display=swap";
+
+/* Every rule starts with .c-product-cards[data-author="pow-source"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-product-cards[data-author="pow-source"] {
+  --bg: #e81791;
+  --text: #de5a02;
+  --accent: #be1313;
+  --on-accent: #ffffff;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'UnifrakturMaguntia', serif;
+  --body-font: 'Special Elite', monospace;
+  --radius: 0px;
+  --space: 0.5;
+  --size: 1.25;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-product-cards[data-author="pow-source"] *,
+.c-product-cards[data-author="pow-source"] *::before,
+.c-product-cards[data-author="pow-source"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-product-cards[data-author="pow-source"] .title,
+.c-product-cards[data-author="pow-source"] h1,
+.c-product-cards[data-author="pow-source"] h2,
+.c-product-cards[data-author="pow-source"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-product-cards[data-author="pow-source"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-product-cards[data-author="pow-source"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-product-cards[data-author="pow-source"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-product-cards[data-author="pow-source"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-product-cards[data-author="pow-source"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-product-cards[data-author="pow-source"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-product-cards[data-author="pow-source"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-product-cards[data-author="pow-source"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-product-cards[data-author="pow-source"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: off-grid */
+.c-product-cards[data-author="pow-source"] .wrap {
+  max-width: 1240px;
+  padding-bottom: calc(96px * var(--space));
+}
+.c-product-cards[data-author="pow-source"] .head {
+  margin-left: 6cqi;
+  max-width: 34em;
+}
+.c-product-cards[data-author="pow-source"] .title {
+  font-size: clamp(2.4em, 7cqi, 4.8em);
+  margin-left: -.06em;
+}
+.c-product-cards[data-author="pow-source"] .body {
+  position: relative;
+  isolation: isolate;
+}
+.c-product-cards[data-author="pow-source"] .body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% -3% -6% 28%;
+  background: var(--accent);
+  opacity: .22;
+  border-radius: 42% 58% 61% 39% / 45% 40% 60% 55%;
+}
+.c-product-cards[data-author="pow-source"] .items {
+  align-items: start;
+  margin-bottom: 2.6em;
+}
+.c-product-cards[data-author="pow-source"] .item:nth-child(3n+1) {
+  translate: 0 1.6em;
+}
+.c-product-cards[data-author="pow-source"] .item:nth-child(3n+2) {
+  translate: 1.2em -1em;
+}
+.c-product-cards[data-author="pow-source"] .item:nth-child(3n) {
+  translate: -.6em 2.6em;
+}
+
+/* Product cards */
+.c-product-cards[data-author="pow-source"] .item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6em;
+}
+.c-product-cards[data-author="pow-source"] .icon {
+  font-size: 2.2em;
+  line-height: 1;
+  width: 1.8em;
+  height: 1.8em;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: calc(var(--radius) * .8);
+}
+.c-product-cards[data-author="pow-source"] .name {
+  font-family: var(--head-font);
+  font-size: 1.35em;
+  line-height: 1.1;
+}
+.c-product-cards[data-author="pow-source"] .line {
+  color: var(--muted);
+}
+.c-product-cards[data-author="pow-source"] .price {
+  font-weight: 700;
+  font-size: 1.15em;
+  margin-top: auto;
+  padding-top: .4em;
+}
+.c-product-cards[data-author="pow-source"] .tag {
+  font-size: .72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .25em .7em;
+  border-radius: 999px;
+}
+
+/* Outline */
+.c-product-cards[data-author="pow-source"] .item,
+.c-product-cards[data-author="pow-source"] .btn {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* Wobble (gentle, and off for people who prefer less motion) */
+@keyframes product-cards-pow-source-wobble {
+  0%, 100% { transform: rotate(-1.2deg) translateY(0); }
+  50% { transform: rotate(1.2deg) translateY(-3px); }
+}
+.c-product-cards[data-author="pow-source"] .item,
+.c-product-cards[data-author="pow-source"] .title,
+.c-product-cards[data-author="pow-source"] .brand {
+  animation: product-cards-pow-source-wobble 2.8s ease-in-out infinite;
+}
+.c-product-cards[data-author="pow-source"] .item:nth-child(even) {
+  animation-delay: -1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-product-cards[data-author="pow-source"] * {
+    animation: none !important;
+  }
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-product-cards[data-author="pow-source"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-product-cards[data-author="pow-source"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}
+</style>
+<section
+  class="c-product-cards"
+  data-author="pow-source"
+  data-name="pow"
+  data-section="product-cards"
+  data-heading-font="UnifrakturMaguntia"
+  data-body-font="Special Elite"
+  data-background="#e81791"
+  data-text="#de5a02"
+  data-accent="#be1313"
+  data-layout="off-grid"
+  data-corners="0px"
+  data-spacing="50%"
+  data-text-size="125%"
+  data-effects="outline wobble">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Bestsellers</p>
+      <h2 class="title">Our most popular parts</h2>
+      <p class="lede">Hand-picked, hand-stitched, hand-delivered. Mostly hands.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <article class="item">
+          <span class="icon" aria-hidden="true">🧠</span>
+          <h3 class="name">The Starter Kit</h3>
+          <p class="line">One of everything. Some assembly required.</p>
+          <p class="price">€1,818</p>
+          <button class="btn" type="button">Add to basket</button>
+        </article>
+        <article class="item">
+          <span class="icon" aria-hidden="true">⚡</span>
+          <h3 class="name">Lightning on Demand</h3>
+          <p class="line">Booked by the bolt. Storms not included.</p>
+          <p class="price">€121 a bolt</p>
+          <button class="btn" type="button">Add to basket</button>
+        </article>
+        <article class="item">
+          <span class="icon" aria-hidden="true">🔥</span>
+          <h3 class="name">The Village Plan</h3>
+          <p class="line">Torches and pitchforks handled by our team.</p>
+          <p class="price">€49 a month</p>
+          <button class="btn" type="button">Add to basket</button>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
