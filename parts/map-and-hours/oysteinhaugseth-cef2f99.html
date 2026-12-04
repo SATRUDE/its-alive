@@ -1,0 +1,270 @@
+<!-- its-alive:meta {"section":"map-and-hours","author":"oysteinhaugseth","name":"Øystein","sha":"cef2f9900f8040edfca5d9d27b20b4ae07ed4831","merged":"2026-12-04T14:23:17.346Z"} -->
+<!-- It's alive! Section: Map and hours (map-and-hours) | Built by: Øystein | Saved: 2026-12-04 14:20 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap";
+
+/* Every rule starts with .c-map-and-hours[data-author="oysteinhaugseth"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-map-and-hours[data-author="oysteinhaugseth"] {
+  --bg: #6bff6e;
+  --text: #1c1917;
+  --accent: #a2169d;
+  --on-accent: #ffffff;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Fraunces', serif;
+  --body-font: 'Space Grotesk', sans-serif;
+  --radius: 0px;
+  --space: 0.5;
+  --size: 1.05;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] *,
+.c-map-and-hours[data-author="oysteinhaugseth"] *::before,
+.c-map-and-hours[data-author="oysteinhaugseth"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .title,
+.c-map-and-hours[data-author="oysteinhaugseth"] h1,
+.c-map-and-hours[data-author="oysteinhaugseth"] h2,
+.c-map-and-hours[data-author="oysteinhaugseth"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: stacked */
+.c-map-and-hours[data-author="oysteinhaugseth"] .head {
+  justify-items: center;
+  text-align: center;
+  max-width: 46em;
+  margin-inline: auto;
+}
+
+/* Map and opening hours */
+.c-map-and-hours[data-author="oysteinhaugseth"] .map {
+  position: relative;
+  min-height: 18em;
+  overflow: hidden;
+  padding: 0;
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--text) 10%, transparent) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 10%, transparent) 0 1px, transparent 1px 32px);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .road {
+  position: absolute;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .one {
+  left: -10%;
+  right: -10%;
+  top: 58%;
+  height: 14px;
+  rotate: -12deg;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .two {
+  top: -10%;
+  bottom: -10%;
+  left: 38%;
+  width: 12px;
+  rotate: 18deg;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .pin {
+  position: absolute;
+  left: 44%;
+  top: 30%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: .85em;
+  padding: .45em .8em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .pin::after {
+  content: "";
+  position: absolute;
+  left: 1em;
+  top: 100%;
+  border: 8px solid transparent;
+  border-top-color: var(--accent);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .hours {
+  display: grid;
+  gap: 1.2em;
+  align-content: start;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] address {
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: .7em 0;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .row + .row {
+  border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] dd {
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Outline */
+.c-map-and-hours[data-author="oysteinhaugseth"] .item,
+.c-map-and-hours[data-author="oysteinhaugseth"] .btn {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* Grain */
+.c-map-and-hours[data-author="oysteinhaugseth"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .55;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 45%, transparent) .7px, transparent 1px), radial-gradient(color-mix(in srgb, var(--bg) 70%, transparent) .7px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* Wobble (gentle, and off for people who prefer less motion) */
+@keyframes map-and-hours-oysteinhaugseth-wobble {
+  0%, 100% { transform: rotate(-1.2deg) translateY(0); }
+  50% { transform: rotate(1.2deg) translateY(-3px); }
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .item,
+.c-map-and-hours[data-author="oysteinhaugseth"] .title,
+.c-map-and-hours[data-author="oysteinhaugseth"] .brand {
+  animation: map-and-hours-oysteinhaugseth-wobble 2.8s ease-in-out infinite;
+}
+.c-map-and-hours[data-author="oysteinhaugseth"] .item:nth-child(even) {
+  animation-delay: -1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-map-and-hours[data-author="oysteinhaugseth"] * {
+    animation: none !important;
+  }
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-map-and-hours[data-author="oysteinhaugseth"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-map-and-hours[data-author="oysteinhaugseth"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}
+</style>
+<section
+  class="c-map-and-hours"
+  data-author="oysteinhaugseth"
+  data-name="Øystein"
+  data-section="map-and-hours"
+  data-heading-font="Fraunces"
+  data-body-font="Space Grotesk"
+  data-background="#6bff6e"
+  data-text="#1c1917"
+  data-accent="#a2169d"
+  data-layout="stacked"
+  data-corners="0px"
+  data-spacing="50%"
+  data-text-size="105%"
+  data-effects="outline grain wobble">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Visit the lab</p>
+      <h2 class="title">Find us at the top of the hill</h2>
+      <p class="lede">Follow the lightning. If it is not storming, follow the screaming.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item map" role="img" aria-label="Map of the lab">
+          <span class="road one"></span>
+          <span class="road two"></span>
+          <span class="pin">You are here (probably)</span>
+        </div>
+        <div class="item hours">
+          <address>Frankenstein &amp; Co.<br>Schlossberg 1<br>85049 Ingolstadt</address>
+          <dl>
+            <div class="row"><dt>Monday to Friday</dt><dd>09:00 to 17:00</dd></div>
+            <div class="row"><dt>Saturday</dt><dd>By moonlight</dd></div>
+            <div class="row"><dt>Sunday</dt><dd>Closed, unless stormy</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
