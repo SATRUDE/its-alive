@@ -1,0 +1,194 @@
+<!-- its-alive:meta {"section":"basket","author":"mariethall","name":"Marie","sha":"51674b8d2c50c22ec8675b837cace5ef12c1ab17","merged":"2026-12-04T14:28:01.194Z"} -->
+<style>/* Every rule starts with .c-basket[data-author="mariethall"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-basket[data-author="mariethall"] {
+  --bg: #7ec48c;
+  --text: #1c1917;
+  --accent: #ecf9f0;
+  --on-accent: #111111;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Creepster', cursive;
+  --body-font: 'Inter', sans-serif;
+  --radius: 12px;
+  --space: 1;
+  --size: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-basket[data-author="mariethall"] *,
+.c-basket[data-author="mariethall"] *::before,
+.c-basket[data-author="mariethall"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-basket[data-author="mariethall"] .title,
+.c-basket[data-author="mariethall"] h1,
+.c-basket[data-author="mariethall"] h2,
+.c-basket[data-author="mariethall"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-basket[data-author="mariethall"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-basket[data-author="mariethall"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-basket[data-author="mariethall"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-basket[data-author="mariethall"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-basket[data-author="mariethall"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-basket[data-author="mariethall"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-basket[data-author="mariethall"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-basket[data-author="mariethall"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-basket[data-author="mariethall"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: stacked */
+.c-basket[data-author="mariethall"] .head {
+  justify-items: center;
+  text-align: center;
+  max-width: 46em;
+  margin-inline: auto;
+}
+
+/* Basket */
+.c-basket[data-author="mariethall"] .items {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
+}
+.c-basket[data-author="mariethall"] .rows {
+  list-style: none;
+  padding: 0;
+}
+.c-basket[data-author="mariethall"] .rows li {
+  display: grid;
+  grid-template-columns: 1fr auto 5em;
+  gap: 1em;
+  padding: .8em 0;
+}
+.c-basket[data-author="mariethall"] .rows li + li {
+  border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+}
+.c-basket[data-author="mariethall"] .rows .name {
+  font-weight: 700;
+}
+.c-basket[data-author="mariethall"] .qty {
+  color: var(--muted);
+}
+.c-basket[data-author="mariethall"] .rows .price {
+  text-align: right;
+}
+.c-basket[data-author="mariethall"] .summary {
+  display: grid;
+  gap: .8em;
+  align-content: start;
+}
+.c-basket[data-author="mariethall"] .sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+.c-basket[data-author="mariethall"] .total {
+  font-family: var(--head-font);
+  font-size: 1.6em;
+}
+.c-basket[data-author="mariethall"] .summary .btn {
+  justify-content: center;
+}
+.c-basket[data-author="mariethall"] .small {
+  font-size: .85em;
+  color: var(--muted);
+}
+
+/* Shadow */
+.c-basket[data-author="mariethall"] .item,
+.c-basket[data-author="mariethall"] .btn {
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 14px 32px -10px color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-basket[data-author="mariethall"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-basket[data-author="mariethall"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}</style><section class="c-basket" data-author="mariethall" data-name="Marie" data-section="basket" data-heading-font="Creepster" data-body-font="Inter" data-background="#7ec48c" data-text="#1c1917" data-accent="#ecf9f0" data-layout="stacked" data-corners="12px" data-spacing="100%" data-text-size="100%" data-effects="shadow">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Basket</p>
+      <h2 class="title">Your basket</h2>
+      <p class="lede">Good choices. Mostly.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item lines">
+          <ul class="rows">
+            <li><span class="name">The Starter Kit</span><span class="qty">× 1</span><span class="price">€1,818</span></li>
+            <li><span class="name">Lightning on Demand</span><span class="qty">× 3</span><span class="price">€363</span></li>
+            <li><span class="name">Neck Bolts (set of two)</span><span class="qty">× 1</span><span class="price">€35</span></li>
+          </ul>
+        </div>
+        <div class="item summary">
+          <p class="sum"><span>Delivery by night</span><span>Free</span></p>
+          <p class="sum total"><span>Total</span><span>€2,216</span></p>
+          <button class="btn" type="button">Checkout, if you dare</button>
+          <p class="small">No refunds after the first heartbeat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
