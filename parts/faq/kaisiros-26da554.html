@@ -1,0 +1,218 @@
+<!-- its-alive:meta {"section":"faq","author":"kaisiros","name":"Kaisi","sha":"26da554f3be0c1dfa60c75114b1bcb5328042dbf","merged":"2026-12-04T14:21:39.954Z"} -->
+<!-- It's alive! Section: FAQ (faq) | Built by: Kaisi | Saved: 2026-12-04 14:19 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Work+Sans:wght@400;700&display=swap";
+
+/* Every rule starts with .c-faq[data-author="kaisiros"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-faq[data-author="kaisiros"] {
+  --bg: #000000;
+  --text: #e9e0ff;
+  --accent: #e9e0ff;
+  --on-accent: #111111;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'UnifrakturMaguntia', serif;
+  --body-font: 'Work Sans', sans-serif;
+  --radius: 0px;
+  --space: 0.5;
+  --size: 1.2;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-faq[data-author="kaisiros"] *,
+.c-faq[data-author="kaisiros"] *::before,
+.c-faq[data-author="kaisiros"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-faq[data-author="kaisiros"] .title,
+.c-faq[data-author="kaisiros"] h1,
+.c-faq[data-author="kaisiros"] h2,
+.c-faq[data-author="kaisiros"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-faq[data-author="kaisiros"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-faq[data-author="kaisiros"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-faq[data-author="kaisiros"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-faq[data-author="kaisiros"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-faq[data-author="kaisiros"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-faq[data-author="kaisiros"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-faq[data-author="kaisiros"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-faq[data-author="kaisiros"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-faq[data-author="kaisiros"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: stacked */
+.c-faq[data-author="kaisiros"] .head {
+  justify-items: center;
+  text-align: center;
+  max-width: 46em;
+  margin-inline: auto;
+}
+
+/* Questions */
+.c-faq[data-author="kaisiros"] .items {
+  grid-template-columns: 1fr;
+}
+.c-faq[data-author="kaisiros"] summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+.c-faq[data-author="kaisiros"] summary::-webkit-details-marker {
+  display: none;
+}
+.c-faq[data-author="kaisiros"] summary::after {
+  content: "+";
+  color: var(--accent);
+  font-family: var(--head-font);
+  font-size: 1.4em;
+  line-height: 1;
+}
+.c-faq[data-author="kaisiros"] details[open] summary::after {
+  content: "–";
+}
+.c-faq[data-author="kaisiros"] .line {
+  color: var(--muted);
+  margin-top: .6em;
+}
+
+/* Outline */
+.c-faq[data-author="kaisiros"] .item,
+.c-faq[data-author="kaisiros"] .btn {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* Tilt */
+.c-faq[data-author="kaisiros"] .title {
+  rotate: -2deg;
+}
+.c-faq[data-author="kaisiros"] .item:nth-child(odd) {
+  rotate: -2.5deg;
+}
+.c-faq[data-author="kaisiros"] .item:nth-child(even) {
+  rotate: 2deg;
+}
+.c-faq[data-author="kaisiros"] .btn {
+  rotate: 3deg;
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-faq[data-author="kaisiros"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-faq[data-author="kaisiros"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}
+</style>
+<section
+  class="c-faq"
+  data-author="kaisiros"
+  data-name="Kaisi"
+  data-section="faq"
+  data-heading-font="UnifrakturMaguntia"
+  data-body-font="Work Sans"
+  data-background="#000000"
+  data-text="#e9e0ff"
+  data-accent="#e9e0ff"
+  data-layout="stacked"
+  data-corners="0px"
+  data-spacing="50%"
+  data-text-size="120%"
+  data-effects="outline tilt">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">FAQ</p>
+      <h2 class="title">Questions, asked in the dark</h2>
+    </header>
+    <div class="body">
+      <div class="items">
+        <details class="item" open>
+          <summary>Do the parts come with a guarantee?</summary>
+          <p class="line">Every part is guaranteed until the first heartbeat. After that, it is a relationship.</p>
+        </details>
+        <details class="item">
+          <summary>Can I book lightning for a specific night?</summary>
+          <p class="line">You can book the bolt. The storm is up to the weather.</p>
+        </details>
+        <details class="item">
+          <summary>What does the Village Plan cover?</summary>
+          <p class="line">Torches, pitchforks and angry crowds within 10 km of your castle.</p>
+        </details>
+        <details class="item">
+          <summary>Do you deliver?</summary>
+          <p class="line">By night, in plain packaging, to any castle, crypt or converted windmill.</p>
+        </details>
+        <details class="item">
+          <summary>My creature has run away. What now?</summary>
+          <p class="line">Check the Arctic first. They nearly always go north.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
