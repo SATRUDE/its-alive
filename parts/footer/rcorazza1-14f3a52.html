@@ -1,0 +1,234 @@
+<!-- its-alive:meta {"section":"footer","author":"rcorazza1","name":"Ryan Corazza","sha":"14f3a529d34d847e6b47089709eafd6a32fe7b6f","merged":"2026-12-04T14:21:18.942Z"} -->
+<!-- It's alive! Section: Footer (footer) | Built by: Ryan Corazza | Saved: 2026-12-04 14:20 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap";
+
+/* Every rule starts with .c-footer[data-author="rcorazza1"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-footer[data-author="rcorazza1"] {
+  --bg: #f5f1e8;
+  --text: #1c1917;
+  --accent: #165ea2;
+  --on-accent: #ffffff;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Space Grotesk', sans-serif;
+  --body-font: 'Space Grotesk', sans-serif;
+  --radius: 12px;
+  --space: 1;
+  --size: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-footer[data-author="rcorazza1"] *,
+.c-footer[data-author="rcorazza1"] *::before,
+.c-footer[data-author="rcorazza1"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-footer[data-author="rcorazza1"] .title,
+.c-footer[data-author="rcorazza1"] h1,
+.c-footer[data-author="rcorazza1"] h2,
+.c-footer[data-author="rcorazza1"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-footer[data-author="rcorazza1"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-footer[data-author="rcorazza1"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-footer[data-author="rcorazza1"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-footer[data-author="rcorazza1"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-footer[data-author="rcorazza1"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-footer[data-author="rcorazza1"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-footer[data-author="rcorazza1"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-footer[data-author="rcorazza1"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-footer[data-author="rcorazza1"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: full-bleed */
+.c-footer[data-author="rcorazza1"] .wrap {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+.c-footer[data-author="rcorazza1"] .head {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: calc(56px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-footer[data-author="rcorazza1"] .head .kicker,
+.c-footer[data-author="rcorazza1"] .head .lede,
+.c-footer[data-author="rcorazza1"] .head .small,
+.c-footer[data-author="rcorazza1"] .head a {
+  color: inherit;
+}
+.c-footer[data-author="rcorazza1"] .head .btn {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.c-footer[data-author="rcorazza1"] .head .btn.ghost {
+  background: transparent;
+  color: inherit;
+}
+.c-footer[data-author="rcorazza1"] .title {
+  font-size: clamp(2.6em, 8cqi, 6em);
+  line-height: .92;
+  text-transform: uppercase;
+}
+.c-footer[data-author="rcorazza1"] .body {
+  padding: calc(40px * var(--space)) calc(24px + 16px * var(--space));
+}
+
+/* Footer */
+.c-footer[data-author="rcorazza1"] .title {
+  font-size: 1.8em;
+}
+.c-footer[data-author="rcorazza1"] address {
+  font-style: normal;
+  margin-top: .4em;
+}
+.c-footer[data-author="rcorazza1"] .small {
+  font-size: .85em;
+  color: var(--muted);
+}
+.c-footer[data-author="rcorazza1"] .col-title {
+  font-weight: 700;
+  margin-bottom: .6em;
+}
+.c-footer[data-author="rcorazza1"] .col ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .4em;
+}
+.c-footer[data-author="rcorazza1"] .col a {
+  color: inherit;
+}
+.c-footer[data-author="rcorazza1"] .base {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+}
+.c-footer[data-author="rcorazza1"] .title {
+  font-size: clamp(2.2em, 9cqi, 6em);
+  line-height: .9;
+}
+.c-footer[data-author="rcorazza1"] .base {
+  padding: 0 calc(24px + 16px * var(--space)) calc(32px * var(--space));
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-footer[data-author="rcorazza1"] .head {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-footer[data-author="rcorazza1"] .body {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+}
+</style>
+<section
+  class="c-footer"
+  data-author="rcorazza1"
+  data-name="Ryan Corazza"
+  data-section="footer"
+  data-heading-font="Space Grotesk"
+  data-body-font="Space Grotesk"
+  data-background="#f5f1e8"
+  data-text="#1c1917"
+  data-accent="#165ea2"
+  data-layout="full-bleed"
+  data-corners="12px"
+  data-spacing="100%"
+  data-text-size="100%"
+  data-effects="none">
+  <div class="wrap">
+    <header class="head">
+      <p class="title">Frankenstein &amp; Co.</p>
+      <p class="lede">Spare parts for the modern monster</p>
+      <address class="small">Schlossberg 1<br>85049 Ingolstadt</address>
+    </header>
+    <div class="body">
+      <div class="items">
+        <nav class="item col">
+          <p class="col-title">Shop</p>
+          <ul>
+            <li><a href="#" data-go="shop">The Starter Kit</a></li>
+            <li><a href="#" data-go="shop">Lightning on Demand</a></li>
+            <li><a href="#" data-go="shop">The Village Plan</a></li>
+          </ul>
+        </nav>
+        <nav class="item col">
+          <p class="col-title">The lab</p>
+          <ul>
+            <li><a href="#" data-go="lab">Opening hours</a></li>
+            <li><a href="#" data-go="lab">Meet the team</a></li>
+            <li><a href="#" data-go="lab">Questions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="base">
+      <p class="small">© 1818 to 2026 Frankenstein &amp; Co. All rights reserved, some reanimated.</p>
+      <a class="btn" href="#">Back to top</a>
+    </div>
+  </div>
+</section>
