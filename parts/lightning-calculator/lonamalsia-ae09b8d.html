@@ -1,0 +1,230 @@
+<!-- its-alive:meta {"section":"lightning-calculator","author":"lonamalsia","name":"Lona","sha":"ae09b8de111a4af1ebd02d0b714475983aaab0d6","merged":"2026-12-04T14:23:54.362Z"} -->
+<!-- It's alive! Section: Lightning calculator (lightning-calculator) | Built by: Lona | Saved: 2026-12-04 14:23 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&family=Inter:wght@400;700&display=swap";
+
+/* Every rule starts with .c-lightning-calculator[data-author="lonamalsia"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-lightning-calculator[data-author="lonamalsia"] {
+  --bg: #e2f0f3;
+  --text: #1c3030;
+  --accent: #ed0236;
+  --on-accent: #ffffff;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Work Sans', sans-serif;
+  --body-font: 'Inter', sans-serif;
+  --radius: 20px;
+  --space: 0.75;
+  --size: 1.05;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-lightning-calculator[data-author="lonamalsia"] *,
+.c-lightning-calculator[data-author="lonamalsia"] *::before,
+.c-lightning-calculator[data-author="lonamalsia"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .title,
+.c-lightning-calculator[data-author="lonamalsia"] h1,
+.c-lightning-calculator[data-author="lonamalsia"] h2,
+.c-lightning-calculator[data-author="lonamalsia"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-lightning-calculator[data-author="lonamalsia"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-lightning-calculator[data-author="lonamalsia"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-lightning-calculator[data-author="lonamalsia"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-lightning-calculator[data-author="lonamalsia"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-lightning-calculator[data-author="lonamalsia"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-lightning-calculator[data-author="lonamalsia"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: split */
+.c-lightning-calculator[data-author="lonamalsia"] .wrap {
+  max-width: 1240px;
+}
+@container (min-width: 760px) {
+  .c-lightning-calculator[data-author="lonamalsia"] .wrap {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: calc(48px * var(--space));
+  }
+}
+
+/* Calculator */
+.c-lightning-calculator[data-author="lonamalsia"] .field {
+  display: grid;
+  gap: .4em;
+  font-size: .9em;
+  font-weight: 700;
+}
+.c-lightning-calculator[data-author="lonamalsia"] input,
+.c-lightning-calculator[data-author="lonamalsia"] select,
+.c-lightning-calculator[data-author="lonamalsia"] textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  border-radius: calc(var(--radius) * .6);
+  padding: .65em .8em;
+  width: 100%;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .form {
+  display: grid;
+  gap: 1em;
+  align-content: start;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .result {
+  display: grid;
+  gap: .5em;
+  align-content: start;
+  justify-items: start;
+}
+.c-lightning-calculator[data-author="lonamalsia"] .result-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .8em;
+  color: var(--muted);
+}
+.c-lightning-calculator[data-author="lonamalsia"] .result-value {
+  font-family: var(--head-font);
+  font-size: 3.4em;
+  line-height: 1;
+  color: var(--accent);
+}
+.c-lightning-calculator[data-author="lonamalsia"] .line {
+  color: var(--muted);
+}
+
+/* Gradient */
+.c-lightning-calculator[data-author="lonamalsia"] {
+  background: linear-gradient(135deg, var(--bg) 15%, color-mix(in srgb, var(--accent) 50%, var(--bg)) 100%);
+}
+.c-lightning-calculator[data-author="lonamalsia"] .btn:not(.ghost) {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--text)));
+}
+
+/* Shadow */
+.c-lightning-calculator[data-author="lonamalsia"] .item,
+.c-lightning-calculator[data-author="lonamalsia"] .btn {
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 14px 32px -10px color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-lightning-calculator[data-author="lonamalsia"] .wrap {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-lightning-calculator[data-author="lonamalsia"] .items > .item:nth-child(n) {
+    translate: none;
+  }
+}
+</style>
+<section
+  class="c-lightning-calculator"
+  data-author="lonamalsia"
+  data-name="Lona"
+  data-section="lightning-calculator"
+  data-heading-font="Work Sans"
+  data-body-font="Inter"
+  data-background="#e2f0f3"
+  data-text="#1c3030"
+  data-accent="#ed0236"
+  data-layout="split"
+  data-corners="20px"
+  data-spacing="75%"
+  data-text-size="105%"
+  data-effects="gradient shadow">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Calculator</p>
+      <h2 class="title">How much lightning do you need?</h2>
+      <p class="lede">Tell us about your creature. We will do the maths, then the thunder.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item form">
+          <label class="field">Height of creature
+            <input type="text" value="2.4 m" readonly>
+          </label>
+          <label class="field">Number of parts
+            <input type="text" value="206" readonly>
+          </label>
+          <label class="field">Mood
+            <input type="text" value="Brooding" readonly>
+          </label>
+        </div>
+        <div class="item result">
+          <p class="result-label">You need</p>
+          <p class="result-value">3 bolts</p>
+          <p class="line">That is 1.21 gigawatts, give or take. €363 for the storm.</p>
+          <button class="btn" type="button">Book these bolts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
