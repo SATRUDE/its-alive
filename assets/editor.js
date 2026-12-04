@@ -135,6 +135,7 @@
           '<li><span class="ia-step-num">1</span><div><strong>Open the upload page</strong><p>Sign in to GitHub if it asks.</p><a class="ia-btn ia-btn-primary ia-btn-sm" href="' + D.uploadUrl + '" target="_blank" rel="noopener">Open the upload page</a></div></li>' +
           '<li><span class="ia-step-num">2</span><div><strong>Drop your file in</strong><p>Drag <code id="doneFile2"></code> from Downloads onto the page.</p></div></li>' +
           '<li><span class="ia-step-num">3</span><div><strong>Click Commit changes</strong><p>Does GitHub say <b>Uploads are disabled</b>? Accept your invite first: <a href="https://github.com/' + D.repo + '/invitations" target="_blank" rel="noopener">open your invite</a>.</p></div></li>' +
+          '<li><span class="ia-step-num">4</span><div><strong>See it alive</strong><p>Give it a minute or two, then refresh the site to find your part.</p><a class="ia-btn ia-btn-outline ia-btn-sm" href="' + D.site + '" target="_blank" rel="noopener">Go to the live site</a></div></li>' +
         '</ol>' +
         '<p class="ia-foot">A robot checks your file in about 30 seconds. If it passes, your section is live about a minute later. If not, it leaves a comment on your commit that says how to fix it.</p>' +
       '</dialog>';
