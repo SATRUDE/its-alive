@@ -1,0 +1,219 @@
+<!-- its-alive:meta {"section":"hero","author":"frojdmonica","name":"Monica Östling Holmlund","sha":"6ef2a37c5238434b2a84bdca5945553127c3f5e9","merged":"2026-12-04T14:20:58.517Z"} -->
+<!-- It's alive! Section: Hero (hero) | Built by: Monica Östling Holmlund | Saved: 2026-12-04 14:18 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Serif+Display&display=swap";
+
+/* Every rule starts with .c-hero[data-author="frojdmonica"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-hero[data-author="frojdmonica"] {
+  --bg: #d3dde4;
+  --text: #0e151f;
+  --accent: #ee2be2;
+  --on-accent: #111111;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Shrikhand', serif;
+  --body-font: 'DM Serif Display', serif;
+  --radius: 16px;
+  --space: 0.8;
+  --size: 0.85;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-hero[data-author="frojdmonica"] *,
+.c-hero[data-author="frojdmonica"] *::before,
+.c-hero[data-author="frojdmonica"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-hero[data-author="frojdmonica"] .title,
+.c-hero[data-author="frojdmonica"] h1,
+.c-hero[data-author="frojdmonica"] h2,
+.c-hero[data-author="frojdmonica"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-hero[data-author="frojdmonica"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-hero[data-author="frojdmonica"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-hero[data-author="frojdmonica"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-hero[data-author="frojdmonica"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-hero[data-author="frojdmonica"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-hero[data-author="frojdmonica"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-hero[data-author="frojdmonica"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-hero[data-author="frojdmonica"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-hero[data-author="frojdmonica"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: full-bleed */
+.c-hero[data-author="frojdmonica"] .wrap {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+.c-hero[data-author="frojdmonica"] .head {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: calc(56px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-hero[data-author="frojdmonica"] .head .kicker,
+.c-hero[data-author="frojdmonica"] .head .lede,
+.c-hero[data-author="frojdmonica"] .head .small,
+.c-hero[data-author="frojdmonica"] .head a {
+  color: inherit;
+}
+.c-hero[data-author="frojdmonica"] .head .btn {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.c-hero[data-author="frojdmonica"] .head .btn.ghost {
+  background: transparent;
+  color: inherit;
+}
+.c-hero[data-author="frojdmonica"] .title {
+  font-size: clamp(2.6em, 8cqi, 6em);
+  line-height: .92;
+  text-transform: uppercase;
+}
+.c-hero[data-author="frojdmonica"] .body {
+  padding: calc(40px * var(--space)) calc(24px + 16px * var(--space));
+}
+
+/* Hero: a big title and a big lightning bolt */
+.c-hero[data-author="frojdmonica"] .title {
+  font-size: clamp(2.4em, 7.5cqi, 5.2em);
+  line-height: .98;
+}
+.c-hero[data-author="frojdmonica"] .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75em;
+  margin-top: .5em;
+}
+.c-hero[data-author="frojdmonica"] .art {
+  position: relative;
+  min-height: 16em;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 45%, var(--card)), var(--card) 70%);
+}
+.c-hero[data-author="frojdmonica"] .glyph {
+  font-size: 8em;
+  line-height: 1;
+}
+.c-hero[data-author="frojdmonica"] .badge {
+  position: absolute;
+  left: 1em;
+  bottom: 1em;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: .85em;
+  padding: .4em .9em;
+  border-radius: 999px;
+}
+.c-hero[data-author="frojdmonica"] .title {
+  font-size: clamp(3em, 11cqi, 8em);
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-hero[data-author="frojdmonica"] .head {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-hero[data-author="frojdmonica"] .body {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+}
+</style>
+<section
+  class="c-hero"
+  data-author="frojdmonica"
+  data-name="Monica Östling Holmlund"
+  data-section="hero"
+  data-heading-font="Shrikhand"
+  data-body-font="DM Serif Display"
+  data-background="#d3dde4"
+  data-text="#0e151f"
+  data-accent="#ee2be2"
+  data-layout="full-bleed"
+  data-corners="16px"
+  data-spacing="80%"
+  data-text-size="85%"
+  data-effects="none">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">Est. 1818, Ingolstadt</p>
+      <h1 class="title">Spare parts for the modern monster</h1>
+      <p class="lede">Everything you need to build a creature of your own, from hand-picked parts to lightning by the bolt. Fully tested on the night shift.</p>
+      <div class="actions">
+        <a class="btn" href="#" data-go="shop">Shop the parts</a>
+        <a class="btn ghost" href="#" data-go="lab">Visit the lab</a>
+      </div>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item art">
+          <span class="glyph" aria-hidden="true">⚡</span>
+          <p class="badge">New: lightning by the bolt</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
