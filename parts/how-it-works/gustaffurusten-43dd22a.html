@@ -1,0 +1,210 @@
+<!-- its-alive:meta {"section":"how-it-works","author":"gustaffurusten","name":"Gustaf Furusten","sha":"43dd22a125c1d0496ec95586baa4e47220d6394c","merged":"2026-12-04T14:19:47.413Z"} -->
+<!-- It's alive! Section: How it works (how-it-works) | Built by: Gustaf Furusten | Saved: 2026-12-04 14:18 UTC -->
+<style>
+@import "https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Space+Mono:wght@400;700&display=swap";
+
+/* Every rule starts with .c-how-it-works[data-author="gustaffurusten"], so it only styles this one section. */
+
+/* Your colours, fonts and sizes */
+.c-how-it-works[data-author="gustaffurusten"] {
+  --bg: #282725;
+  --text: #ff6600;
+  --accent: #ffa200;
+  --on-accent: #111111;
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --card: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --head-font: 'Rubik Glitch', sans-serif;
+  --body-font: 'Space Mono', monospace;
+  --radius: 0px;
+  --space: 1.4;
+  --size: 1.05;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(16px * var(--size));
+  line-height: 1.5;
+}
+.c-how-it-works[data-author="gustaffurusten"] *,
+.c-how-it-works[data-author="gustaffurusten"] *::before,
+.c-how-it-works[data-author="gustaffurusten"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+.c-how-it-works[data-author="gustaffurusten"] .title,
+.c-how-it-works[data-author="gustaffurusten"] h1,
+.c-how-it-works[data-author="gustaffurusten"] h2,
+.c-how-it-works[data-author="gustaffurusten"] h3 {
+  font-family: var(--head-font);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.c-how-it-works[data-author="gustaffurusten"] .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(32px * var(--space));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(64px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-how-it-works[data-author="gustaffurusten"] .head {
+  display: grid;
+  gap: .7em;
+  align-content: start;
+}
+.c-how-it-works[data-author="gustaffurusten"] .kicker {
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.c-how-it-works[data-author="gustaffurusten"] .title {
+  font-size: clamp(1.9em, 5cqi, 3.2em);
+}
+.c-how-it-works[data-author="gustaffurusten"] .lede {
+  color: var(--muted);
+  font-size: 1.1em;
+  max-width: 36em;
+}
+.c-how-it-works[data-author="gustaffurusten"] .items {
+  display: grid;
+  gap: calc(16px * var(--space));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.c-how-it-works[data-author="gustaffurusten"] .item {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: calc(22px * var(--space));
+}
+.c-how-it-works[data-author="gustaffurusten"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .75em 1.3em;
+  border-radius: calc(var(--radius) * .7);
+}
+.c-how-it-works[data-author="gustaffurusten"] .btn.ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Layout: full-bleed */
+.c-how-it-works[data-author="gustaffurusten"] .wrap {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+.c-how-it-works[data-author="gustaffurusten"] .head {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: calc(56px * var(--space)) calc(24px + 16px * var(--space));
+}
+.c-how-it-works[data-author="gustaffurusten"] .head .kicker,
+.c-how-it-works[data-author="gustaffurusten"] .head .lede,
+.c-how-it-works[data-author="gustaffurusten"] .head .small,
+.c-how-it-works[data-author="gustaffurusten"] .head a {
+  color: inherit;
+}
+.c-how-it-works[data-author="gustaffurusten"] .head .btn {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.c-how-it-works[data-author="gustaffurusten"] .head .btn.ghost {
+  background: transparent;
+  color: inherit;
+}
+.c-how-it-works[data-author="gustaffurusten"] .title {
+  font-size: clamp(2.6em, 8cqi, 6em);
+  line-height: .92;
+  text-transform: uppercase;
+}
+.c-how-it-works[data-author="gustaffurusten"] .body {
+  padding: calc(40px * var(--space)) calc(24px + 16px * var(--space));
+}
+
+/* Steps */
+.c-how-it-works[data-author="gustaffurusten"] .num {
+  font-family: var(--head-font);
+  font-size: 3em;
+  line-height: 1;
+  color: var(--accent);
+}
+.c-how-it-works[data-author="gustaffurusten"] .name {
+  font-family: var(--head-font);
+  font-size: 1.3em;
+  margin-top: .4em;
+}
+.c-how-it-works[data-author="gustaffurusten"] .line {
+  color: var(--muted);
+  margin-top: .3em;
+}
+
+/* Small screens */
+@container (max-width: 640px) {
+  .c-how-it-works[data-author="gustaffurusten"] .head {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+  .c-how-it-works[data-author="gustaffurusten"] .body {
+    padding-inline: calc(16px + 8px * var(--space));
+  }
+}
+</style>
+<section
+  class="c-how-it-works"
+  data-author="gustaffurusten"
+  data-name="Gustaf Furusten"
+  data-section="how-it-works"
+  data-heading-font="Rubik Glitch"
+  data-body-font="Space Mono"
+  data-background="#282725"
+  data-text="#ff6600"
+  data-accent="#ffa200"
+  data-layout="full-bleed"
+  data-corners="0px"
+  data-spacing="140%"
+  data-text-size="105%"
+  data-effects="none">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">How it works</p>
+      <h2 class="title">From slab to stroll in four steps</h2>
+      <p class="lede">No degree in natural philosophy needed. It helps, though.</p>
+    </header>
+    <div class="body">
+      <div class="items">
+        <div class="item">
+          <span class="num">01</span>
+          <h3 class="name">Pick your parts</h3>
+          <p class="line">Choose a kit or mix and match. Nobody needs to know where they came from.</p>
+        </div>
+        <div class="item">
+          <span class="num">02</span>
+          <h3 class="name">Book the lightning</h3>
+          <p class="line">Pick a stormy night. We bring the bolts, you bring the nerve.</p>
+        </div>
+        <div class="item">
+          <span class="num">03</span>
+          <h3 class="name">Pull the lever</h3>
+          <p class="line">Stand back. Further. A bit further.</p>
+        </div>
+        <div class="item">
+          <span class="num">04</span>
+          <h3 class="name">Say the line</h3>
+          <p class="line">You know the one. Shout it with feeling.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
